@@ -1,0 +1,39 @@
+<!-- news.html -->
+{% extends "articles/base.html" %}
+{% load static %}
+{% block title %}Новости{% endblock %}
+{% block content %}
+<div class="row">
+  {% for article in object_list %}
+  <div class="col-lg-4 col-sm-6 portfolio-item">
+    <div class="card h-100">
+      <!-- Изображение -->
+      {% if article.image %}
+      <a href="#"><img class="card-img-top" src="{% get_media_prefix %}{{ article.image }}" alt="{{ article.title }}"></a>
+      {% else %}
+      <a href="#"><img class="card-img-top" src="{% static 'images/placeholder.jpg' %}" alt="Нет изображения"></a>
+      {% endif %}
+      <div class="card-body">
+        <!-- Заголовок -->
+        <h4 class="card-title">
+          <a href="#">{{ article.title }}</a>
+        </h4>
+        <!-- Текст статьи -->
+        <p class="card-text">{{ article.text|truncatewords:30 }}</p>
+        <!-- Теги статьи -->
+        <div class="article-tags mt-2">
+          {% for scope in article.scopes_relations.all %}
+          <span class="badge {% if scope.is_main %}badge-primary{% else %}badge-secondary{% endif %}">
+          {{ scope.tag.name }}
+          </span>
+          {% empty %}
+          <span class="text-muted">Теги не указаны</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
